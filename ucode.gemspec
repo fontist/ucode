@@ -50,7 +50,9 @@ Gem::Specification.new do |spec|
   spec.add_dependency "logger"
   spec.add_dependency "lutaml-model", "~> 0.8"
   spec.add_dependency "nokogiri", "~> 1.16"
-  spec.add_dependency "rubyzip", "~> 2.3"
+  # lutaml-model 0.8.92 and later need rubyzip 3.7; ucode reads archives with
+  # the Zip::File API that 2.x and 3.x share, so both majors are allowed.
+  spec.add_dependency "rubyzip", ">= 2.3", "< 4"
   spec.add_dependency "sqlite3", "~> 2.0"
   spec.add_dependency "thor", "~> 1.3"
 end

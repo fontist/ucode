@@ -39,8 +39,8 @@ module Ucode
         attribute :svg_document_count, :integer
 
         # CBDT/CBLC (color bitmaps — paired tables).
-        attribute :has_cbdt,         Lutaml::Model::Type::Boolean
-        attribute :has_cblc,         Lutaml::Model::Type::Boolean
+        attribute :has_cbdt, Lutaml::Model::Type::Boolean
+        attribute :has_cblc, Lutaml::Model::Type::Boolean
         # Strike count comes from the paired CBLC locator table.
         attribute :cbdt_strike_count, :integer
 

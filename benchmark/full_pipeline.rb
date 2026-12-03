@@ -94,13 +94,12 @@ phases << measure("sqlite_lookup_latency_ms") do
   lookup_latency_ms = (elapsed / iterations) * 1000
 end
 
-site_result = nil
 phases << measure("site_init") do
-  site_result = Ucode::Commands::SiteCommand.new.init(site_root: site_root)
+  Ucode::Commands::SiteCommand.new.init(site_root: site_root)
 end
 
 phases << measure("site_build") do
-  site_result = Ucode::Commands::SiteCommand.new.build(
+  Ucode::Commands::SiteCommand.new.build(
     output_root: output_root, site_root: site_root,
   )
 end

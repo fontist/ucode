@@ -629,8 +629,8 @@ module Ucode
 
       desc "compare LEFT RIGHT", "Diff two audits"
       option :unicode_version, type: :string, default: nil
-      option :output,      type: :string, default: nil,
-                           desc: "Write text diff to file (default: stdout)"
+      option :output, type: :string, default: nil,
+                      desc: "Write text diff to file (default: stdout)"
       def compare(left, right)
         result = Commands::Audit::CompareCommand.new.call(
           left, right,

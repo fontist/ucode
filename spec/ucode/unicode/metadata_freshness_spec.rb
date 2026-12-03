@@ -3,7 +3,7 @@
 require "spec_helper"
 
 # Cross-cutting freshness guard across metadata modules + Catalog.
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe "metadata freshness guard" do
   describe "structural integrity of committed metadata modules" do
     Ucode::Unicode::SUPPORTED_VERSIONS.each do |version|
@@ -106,4 +106,3 @@ RSpec.describe "metadata freshness guard" do
     end
   end
 end
-# rubocop:enable RSpec/DescribeClass

@@ -51,12 +51,16 @@ module Ucode
       #   `.get(url, dest:)`. Defaults to {Fetch::Http}. Real-in-class
       #   test stubs can substitute a module that writes local fixture
       #   bytes; never use a double.
+      # @param persist_hashes [Boolean] write the computed sha256 values
+      #   back into the manifest. False when the manifest is the gem's own
+      #   copy, which belongs to the package rather than to the run.
       def initialize(manifest_path:, fonts_root: ".", allow_proprietary: false,
-                     dry_run: false, http: Fetch::Http)
+                     dry_run: false, persist_hashes: true, http: Fetch::Http)
         @manifest_path = Pathname.new(manifest_path)
         @fonts_root = Pathname.new(fonts_root)
         @allow_proprietary = allow_proprietary
         @dry_run = dry_run
+        @persist_hashes = persist_hashes
         @http = http
         @computed_hashes = {}
       end
@@ -71,7 +75,7 @@ module Ucode
 
         entries = only_label ? [manifest.find_by_label(only_label)] : manifest.fonts
         results = entries.map { |font| fetch_one(font) }
-        persist_computed_hashes(manifest) unless @dry_run
+        persist_computed_hashes(manifest) unless @dry_run || !@persist_hashes
         results
       end
 

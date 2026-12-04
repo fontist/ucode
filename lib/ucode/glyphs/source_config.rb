@@ -34,12 +34,15 @@ module Ucode
                "ucode/glyphs/source_config/coverage_assertion"
       autoload :GapReport, "ucode/glyphs/source_config/gap_report"
 
-      # Default location of the curated Tier 1 font map. Public so the
-      # canonical build + universal set commands can reference it when
-      # no override is supplied. Keeping it on the class (not an
-      # instance attr) lets callers use it without constructing a
-      # SourceConfig first.
-      DEFAULT_PATH = Pathname.new("config/unicode17_universal_glyph_set.yml")
+      # Default location of the curated Tier 1 font map, resolved against
+      # this gem so that commands find it from any working directory
+      # (fontist/ucode#96). Public so the canonical build + universal set
+      # commands can reference it when no override is supplied. Keeping it
+      # on the class (not an instance attr) lets callers use it without
+      # constructing a SourceConfig first.
+      DEFAULT_PATH = Pathname.new(
+        File.expand_path("../../../config/unicode17_universal_glyph_set.yml", __dir__),
+      )
 
       # @param path [String, Pathname] path to the YAML config file.
       def initialize(path: DEFAULT_PATH)

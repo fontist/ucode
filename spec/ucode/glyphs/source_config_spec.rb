@@ -15,6 +15,19 @@ RSpec.describe Ucode::Glyphs::SourceConfig do
     path
   end
 
+  describe "DEFAULT_PATH" do
+    it "resolves against the gem, not the working directory" do
+      expect(described_class::DEFAULT_PATH).to exist
+
+      Dir.mktmpdir("ucode-cwd-") do |dir|
+        Dir.chdir(dir) do
+          expect(described_class::DEFAULT_PATH).to exist
+          expect(described_class.new).to exist
+        end
+      end
+    end
+  end
+
   describe "#exist?" do
     it "is true when the file exists" do
       path = write_config("map: {}\n")

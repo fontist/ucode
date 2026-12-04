@@ -63,6 +63,17 @@ RSpec.describe Ucode::Fetch::SpecialistFontFetcher do
       reloaded = Ucode::Models::SpecialistFontManifest.from_yaml(manifest_path.read)
       expect(reloaded.find_by_label("Lentariso").sha256).to eq(sha256_of(source_file))
     end
+
+    it "leaves the manifest alone when persistence is off" do
+      before = manifest_path.read
+      described_class.new(
+        manifest_path: manifest_path, fonts_root: fonts_root, http: http,
+        persist_hashes: false,
+      ).call
+
+      expect(fonts_root.join("Lentariso.otf")).to exist
+      expect(manifest_path.read).to eq(before)
+    end
   end
 
   describe "idempotency: a second run skips when hash matches" do

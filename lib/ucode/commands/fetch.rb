@@ -70,6 +70,9 @@ module Ucode
           manifest_path: path,
           allow_proprietary: allow_proprietary,
           dry_run: dry_run,
+          # The gem's own manifest is read-only input; hashes computed from
+          # it are recorded only when the caller names its own manifest.
+          persist_hashes: !manifest_path.nil?,
         ).call(only_label: only_label)
 
         { manifest: path.to_s,

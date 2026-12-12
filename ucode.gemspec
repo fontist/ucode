@@ -48,10 +48,11 @@ Gem::Specification.new do |spec|
   spec.add_dependency "fontisan", "~> 0.4", ">= 0.4.9"
   spec.add_dependency "fontist", "~> 3.0"
   spec.add_dependency "logger"
-  spec.add_dependency "lutaml-model", "~> 0.8"
+  spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency "nokogiri", "~> 1.16"
-  # lutaml-model 0.8.92 and later need rubyzip 3.7; ucode reads archives with
-  # the Zip::File API that 2.x and 3.x share, so both majors are allowed.
+  # lutaml (the renamed lutaml-model line) needs rubyzip 3.7; ucode reads
+  # archives with the Zip::File API that 2.x and 3.x share, so both majors
+  # are allowed.
   spec.add_dependency "rubyzip", ">= 2.3", "< 4"
   spec.add_dependency "sqlite3", "~> 2.0"
   spec.add_dependency "thor", "~> 1.3"

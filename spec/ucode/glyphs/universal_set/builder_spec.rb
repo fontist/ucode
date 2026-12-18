@@ -185,7 +185,15 @@ RSpec.describe Ucode::Glyphs::UniversalSet::Builder do
 
         first_contents.each do |path, bytes|
           expect(File.exist?(path)).to be(true)
-          expect(File.binread(path)).to eq(bytes)
+          if path == File.join(out, "manifest.json")
+            # generated_at is the write time; the rest of the manifest is
+            # what idempotency guarantees.
+            before = JSON.parse(bytes)
+            after = JSON.parse(File.binread(path))
+            expect(after.except("generated_at")).to eq(before.except("generated_at"))
+          else
+            expect(File.binread(path)).to eq(bytes)
+          end
         end
       end
     end

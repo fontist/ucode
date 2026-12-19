@@ -12,5 +12,10 @@ on:
 jobs:
   rake:
     uses: metanorma/ci/.github/workflows/generic-rake.yml@main
+    # Nothing listens for the tests-passed/do-release dispatches, and a
+    # GITHUB_TOKEN-driven repository_dispatch cannot create workflow runs
+    # ("Resource not accessible by integration"); same setting as fontisan.
+    with:
+      cascade: false
     secrets:
       pat_token: ${{ secrets.GITHUB_TOKEN }}

@@ -117,6 +117,39 @@ Then:
 cd site && npm install && npm run dev
 ```
 
+## Unicode metadata Ruby API
+
+`Ucode::Unicode` exposes the Unicode planes, blocks, and assigned-codepoint counts
+as typed Ruby objects. The metadata is compiled into the gem as frozen constants
+(one module per Unicode version), so queries need no UCD files, JSON parsing, or
+file I/O at runtime.
+
+```ruby
+require "ucode"
+
+Ucode::Unicode.unicode_version        # => "17.0.0" (latest supported)
+Ucode::Unicode.assigned_count         # => 159866
+
+catalog = Ucode::Unicode.for_version("17.0")   # "17", "17.0", "17.0.0" all resolve
+catalog.version                       # => "17.0.0"
+
+catalog.find_plane(0)                 # => Plane (short_name: :BMP, ...)
+catalog.find_plane_by_codepoint(0x4E00) # => Plane 0 (BMP)
+catalog.find_block("Basic_Latin")     # => Block(id: "Basic_Latin", ...)
+catalog.find_block_by_codepoint(0x41) # => Basic_Latin block
+catalog.blocks_in_plane(2)            # => [Block, ...] sorted by first_cp
+catalog.assigned_in_plane(0)          # => 55718 (assigned codepoints in BMP)
+catalog.assigned_count                # => 159866
+```
+
+The assigned count follows `DerivedGeneralCategory.txt`: codepoints in `Cn`, `Co`,
+and `Cs` (unassigned, private use, surrogates) are excluded. Multiple Unicode
+versions can be queried at once — supported versions are 15.0.0, 15.1.0, 16.0.0,
+and 17.0.0.
+
+Note that `Ucode::VERSION` is the gem version. Use
+`Ucode::Unicode.unicode_version` (or `Catalog#version`) for the Unicode version.
+
 ## Code Chart extraction
 
 Extract per-codepoint SVG glyphs from a Unicode Code Charts PDF, with
